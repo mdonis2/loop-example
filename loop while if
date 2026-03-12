@@ -1,0 +1,158 @@
+package fitnessapp;
+
+public class ActivityTracker {
+    private String activityName;
+    private double minutes;
+
+    public ActivityTracker(String activityName, double minutes) {
+        this.activityName = activityName;
+        this.minutes = minutes;
+    }
+
+    // This is the calculation method
+    private double calculateCalories() {
+        double multiplier;
+        
+        // Logic similar to your temperature evaluation
+        if (minutes > 60) {
+            multiplier = 10.5; // High intensity / endurance
+        } else if (minutes > 30) {
+            multiplier = 8.0;  // Moderate intensity
+        } else {
+            multiplier = 5.0;  // Light intensity
+        }
+        
+        return this.minutes * multiplier;
+    }
+
+    public void printSummary() {
+        double calories = calculateCalories();
+        System.out.println("--- Activity Summary ---");
+        System.out.println("Activity: " + activityName);
+        System.out.println("Duration: " + minutes + " minutes");
+        System.out.println("Total Calories Burned: " + calories + " kcal");
+        System.out.println("------------------------\n");
+    }
+}
+
+package fitnessapp;
+import java.util.Scanner;
+
+public class FitnessApp {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String choice = "";
+
+        System.out.println("Welcome to the Fitness Tracker!");
+        
+        // The while loop keeps the program running
+        while (!choice.equalsIgnoreCase("exit")) {
+            System.out.print("Enter activity name (or type 'exit' to quit): ");
+            choice = input.nextLine();
+
+            if (choice.equalsIgnoreCase("exit")) {
+                break; // Exit the loop immediately
+            }
+
+            System.out.print("Enter minutes performed: ");
+            double mins = input.nextDouble();
+            input.nextLine(); // "Flush" the scanner buffer
+
+            // Create the object and call the method
+            ActivityTracker myActivity = new ActivityTracker(choice, mins);
+            myActivity.printSummary();
+        }
+
+        System.out.println("Keep up the hard work! Goodbye.");
+    }
+}
+
+
+
+grading system: 
+package gradingapp;
+
+public class StudentGrade {
+    private String studentName;
+    private double score;
+
+    public StudentGrade(String name, double score) {
+        this.studentName = name;
+        this.score = score;
+    }
+
+    // Calculation method: Determines grade and points
+    public String getGradeResult() {
+        String letterGrade;
+        double gpaPoint;
+
+        if (score >= 90) {
+            letterGrade = "A";
+            gpaPoint = 4.0;
+        } else if (score >= 80) {
+            letterGrade = "B";
+            gpaPoint = 3.0;
+        } else if (score >= 70) {
+            letterGrade = "C";
+            gpaPoint = 2.0;
+        } else if (score >= 60) {
+            letterGrade = "D";
+            gpaPoint = 1.0;
+        } else {
+            letterGrade = "F";
+            gpaPoint = 0.0;
+        }
+
+        return "Student: " + studentName + 
+               "\nScore: " + score + 
+               "\nGrade: " + letterGrade + 
+               "\nGPA Weight: " + gpaPoint;
+    }
+
+    public void printReport() {
+        System.out.println("---------- REPORT ----------");
+        System.out.println(getGradeResult());
+        System.out.println("----------------------------\n");
+    }
+}
+
+package gradingapp;
+import java.util.Scanner;
+
+public class GradingApp {
+    public static void main(String[] args) {
+        Scanner reader = new Scanner(System.in);
+        String name = "";
+
+        System.out.println("Grade Calculation System");
+        System.out.println("=========================");
+
+        // The while loop: runs until name is "stop"
+        while (true) {
+            System.out.print("Enter Student Name (or 'stop' to quit): ");
+            name = reader.nextLine();
+
+            // Check if we should exit the loop
+            if (name.equalsIgnoreCase("stop")) {
+                break; 
+            }
+
+            System.out.print("Enter numeric score (0-100): ");
+            double score = reader.nextDouble();
+            reader.nextLine(); // Clear the scanner buffer
+
+            // Create object and run calculation
+            StudentGrade student = new StudentGrade(name, score);
+            student.printReport();
+        }
+
+        System.out.println("Program closed. Have a great day!");
+    }
+}
+
+
+
+
+
+
+
